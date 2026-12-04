@@ -18,7 +18,9 @@ SHOTS.forEach((s, i) => {
   const still = /\.(jpe?g|png|webp)$/i.test(s.clip);
   const src = join(root, 'src', 'assets', still ? 'img' : 'clips', still ? s.clip : s.clip + '.mp4');
   // crop to 9:16 around cx (0..1, default .5), then scale
-  const crop = `crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*${s.cx ?? .5}':'(ih-oh)*${s.cy ?? .5}'`;
+  // hf = fraction of the source height to keep (drops burned-in captions at the bottom when cy = 0)
+  const hf = s.hf ?? 1;
+  const crop = `crop='min(iw,ih*${hf}*9/16)':'min(ih*${hf},iw*16/9)':'(iw-ow)*${s.cx ?? .5}':'(ih-oh)*${s.cy ?? .5}'`;
   const args = still
     ? ['-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-frames:v', '1', '-vf', `${crop},scale=1080:1920:flags=lanczos,setsar=1`, '-q:v', '2', join(dir, '0001.jpg')]
     : ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(s.vs), '-i', src, '-t', String(s.t1 - s.t0 + .15), '-vf', `fps=30,${crop},scale=1080:1920:flags=lanczos,setsar=1`, '-q:v', '2', join(dir, '%04d.jpg')];
