@@ -23,7 +23,7 @@ SHOTS.forEach((s, i) => {
   const crop = `crop='min(iw,ih*${hf}*9/16)':'min(ih*${hf},iw*16/9)':'(iw-ow)*${s.cx ?? .5}':'(ih-oh)*${s.cy ?? .5}'`;
   const args = still
     ? ['-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-frames:v', '1', '-vf', `${crop},scale=1080:1920:flags=lanczos,setsar=1`, '-q:v', '2', join(dir, '0001.jpg')]
-    : ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(s.vs), '-i', src, '-t', String(s.t1 - s.t0 + .15), '-vf', `fps=30,${crop},scale=1080:1920:flags=lanczos,setsar=1`, '-q:v', '2', join(dir, '%04d.jpg')];
+    : ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(s.vs), '-i', src, '-t', String(s.t1 - s.t0 + .15), '-vf', `fps=30,${crop},scale=1080:1920:flags=lanczos,${hf < .9 ? 'unsharp=5:5:0.6:3:3:0,' : ''}setsar=1`, '-q:v', '2', join(dir, '%04d.jpg')];
   execFileSync('ffmpeg', args);
   counts[i] = readdirSync(dir).length;
   console.log(i, s.clip, s.vs ?? '', counts[i]);
