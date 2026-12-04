@@ -19,17 +19,15 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
   transform-origin:50% 50%; font-family:var(--font); color:#fff; -webkit-font-smoothing:antialiased; }
 #stage * { box-sizing:border-box; }
 .abs { position:absolute; }
-#bg { position:absolute; inset:0; overflow:hidden; }
-#bg img { position:absolute; left:-240px; top:-140px; width:1560px; height:2200px; object-fit:cover; filter:blur(34px) brightness(.55) saturate(1.2); transform-origin:50% 50%; }
-#bgTint { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,20,50,.55) 0%, rgba(0,20,50,.15) 35%, rgba(0,20,50,.15) 65%, rgba(0,20,50,.7) 100%); }
-#fg { position:absolute; left:-110px; top:0; width:1300px; height:731px; overflow:hidden; }
-#fg img { position:absolute; left:0; top:0; width:1300px; height:731px; transform-origin:50% 50%; }
-#fgFrame { position:absolute; left:0; top:0; width:1080px; height:731px; box-shadow:0 30px 90px rgba(0,0,0,.5); pointer-events:none; }
+#media { position:absolute; inset:0; overflow:hidden; }
+#media img { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:50% 50%; filter:contrast(1.05) saturate(1.1); }
+#dark { position:absolute; inset:0; background:#00142e; opacity:0; }
+#grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,10,30,.55) 0%, rgba(0,10,30,.1) 22%, rgba(0,10,30,0) 45%, rgba(0,10,30,.25) 65%, rgba(0,10,30,.75) 100%); }
 #snow { position:absolute; inset:0; pointer-events:none; }
 .flake { position:absolute; border-radius:50%; background:#fff; }
 
-#tab { position:absolute; left:64px; top:0; width:112px; height:128px; background:#fff; z-index:40; }
-#tab img { position:absolute; left:16px; top:26px; width:80px; }
+#tab { position:absolute; left:64px; top:70px; width:300px; z-index:40; filter:drop-shadow(0 4px 18px rgba(0,0,0,.5)); }
+#tab img { width:300px; display:block; }
 
 .layer { position:absolute; left:0; top:0; width:1080px; height:1920px; display:none; }
 .cap { font-weight:700; letter-spacing:-.03em; line-height:.96; white-space:nowrap; text-transform:uppercase; text-shadow:0 6px 34px rgba(0,0,0,.5); }
@@ -42,41 +40,41 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 
 /* hook: the news first */
 #h0 { position:absolute; left:50%; top:280px; transform-origin:50% 50%; }
-#h1 { position:absolute; left:40px; right:40px; top:1230px; text-align:center; font-size:112px; line-height:1.0; }
+#h1 { position:absolute; left:40px; right:40px; top:1180px; text-align:center; font-size:112px; line-height:1.0; }
 #h1 b { color:var(--ice); }
-#h2 { position:absolute; left:50%; top:1570px; transform-origin:50% 50%; }
+#h2 { position:absolute; left:50%; top:1530px; transform-origin:50% 50%; }
 
 /* Harbin */
 #m0 { position:absolute; left:0; right:0; top:320px; text-align:center; font-size:52px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; text-shadow:0 3px 18px rgba(0,0,0,.5); }
 #m1 { position:absolute; left:0; right:0; top:400px; text-align:center; font-size:150px; }
-#m2 { position:absolute; left:50%; top:1470px; transform-origin:50% 50%; }
-#m3 { position:absolute; left:80px; right:80px; top:1440px; text-align:center; }
+#m2 { position:absolute; left:50%; top:1400px; transform-origin:50% 50%; }
+#m3 { position:absolute; left:80px; right:80px; top:1340px; text-align:center; }
 
 /* university */
-#pair { position:absolute; left:50%; top:250px; margin-left:-260px; width:520px; display:flex; align-items:center; justify-content:center; gap:26px; }
-#pair .seal { width:200px; height:200px; border-radius:50%; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
-#pair .seal img { width:150px; } #pair .seal.heu img { width:200px; }
+#pair { position:absolute; left:0; right:0; top:300px; display:flex; align-items:center; justify-content:center; gap:40px; }
+#pair .seal { display:flex; align-items:center; justify-content:center; transform-origin:50% 50%; filter:drop-shadow(0 10px 30px rgba(0,0,0,.5)); }
+#pair .seal img { height:150px; } #pair .seal.heu img { height:230px; }
 #pair .link { width:70px; height:10px; background:var(--red); transform-origin:0 50%; }
-#u1 { position:absolute; left:0; right:0; top:1300px; text-align:center; font-size:96px; line-height:.98; }
-#u2 { position:absolute; left:50%; top:1590px; transform-origin:50% 50%; }
+#u1 { position:absolute; left:0; right:0; top:1230px; text-align:center; font-size:96px; line-height:.98; }
+#u2 { position:absolute; left:50%; top:1530px; transform-origin:50% 50%; }
 
 /* programme */
 #p0 { position:absolute; left:50%; top:270px; transform-origin:50% 50%; }
 #p1 { position:absolute; left:0; right:0; top:390px; text-align:center; font-size:104px; line-height:.96; }
 #p1 b { color:var(--ice); }
-#prow { position:absolute; left:64px; right:64px; top:1390px; display:flex; flex-direction:column; gap:20px; align-items:center; }
+#prow { position:absolute; left:64px; right:64px; top:1300px; display:flex; flex-direction:column; gap:20px; align-items:center; }
 .fact { display:flex; align-items:center; gap:24px; height:110px; padding:0 34px; background:rgba(255,255,255,.12); border-left:12px solid var(--red); backdrop-filter:blur(10px); font-size:46px; font-weight:500; white-space:nowrap; transform-origin:50% 50%; }
 .fact b { font-weight:700; color:var(--ice); }
 .fact svg { width:52px; height:52px; flex:none; }
 
 /* selection */
 #s0 { position:absolute; left:60px; right:60px; top:270px; text-align:center; font-size:52px; font-weight:500; line-height:1.25; text-shadow:0 3px 18px rgba(0,0,0,.5); }
-#s1 { position:absolute; left:0; right:0; top:1190px; text-align:center; font-size:380px; font-weight:700; letter-spacing:-.06em; line-height:1; color:var(--red); text-shadow:0 10px 60px rgba(0,0,0,.5); }
-#s2 { position:absolute; left:0; right:0; top:1590px; text-align:center; font-size:100px; line-height:1; }
+#s1 { position:absolute; left:0; right:0; top:1000px; text-align:center; font-size:380px; font-weight:700; letter-spacing:-.06em; line-height:1; color:var(--red); text-shadow:0 10px 60px rgba(0,0,0,.5); }
+#s2 { position:absolute; left:0; right:0; top:1420px; text-align:center; font-size:100px; line-height:1; }
 
 /* student cards: below a smaller band */
 #cTop { position:absolute; left:50%; top:280px; transform-origin:50% 50%; }
-#card { position:absolute; left:64px; right:64px; top:1130px; }
+#card { position:absolute; left:64px; right:64px; top:980px; }
 #cNum { position:absolute; left:50%; top:-80px; width:160px; height:160px; margin-left:-80px; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:90px; font-weight:700; transform-origin:50% 50%; box-shadow:0 14px 40px rgba(0,0,0,.35); }
 #cBox { position:absolute; left:0; right:0; top:0; background:#fff; color:var(--navy); padding:120px 40px 50px 40px; text-align:center; transform-origin:50% 50%; box-shadow:0 30px 90px rgba(0,0,0,.45); }
 #cName { font-size:78px; font-weight:700; letter-spacing:-.03em; line-height:1.05; }
@@ -84,21 +82,21 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 #cTag { margin-top:34px; }
 #cTag .chip { height:76px; font-size:38px; padding:0 26px; }
 #cBar { position:absolute; left:0; bottom:0; height:14px; background:var(--red); transform-origin:0 50%; }
-#cDots { position:absolute; left:0; right:0; top:1040px; display:flex; justify-content:center; gap:22px; }
+#cDots { position:absolute; left:0; right:0; top:1460px; display:flex; justify-content:center; gap:22px; }
 #cDots i { display:block; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.35); }
 #cDots i.on { background:var(--red); }
 
 /* bon voyage */
 #b0 { position:absolute; left:0; right:0; top:330px; text-align:center; font-size:62px; font-weight:500; text-shadow:0 3px 18px rgba(0,0,0,.5); }
-#b1 { position:absolute; left:0; right:0; top:1330px; text-align:center; font-size:170px; line-height:1; }
-#b2 { position:absolute; left:50%; top:1545px; transform-origin:50% 50%; }
+#b1 { position:absolute; left:0; right:0; top:1250px; text-align:center; font-size:170px; line-height:1; }
+#b2 { position:absolute; left:50%; top:1470px; transform-origin:50% 50%; }
 
 /* end card */
 #end { position:absolute; inset:0; background:var(--navy); display:none; overflow:hidden; }
 #endGrid { position:absolute; inset:-40px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px); }
-#endPair { position:absolute; left:50%; top:520px; width:720px; margin-left:-360px; display:flex; align-items:center; justify-content:center; gap:40px; }
-#endPair .seal { width:290px; height:290px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
-#endPair .seal img { width:205px; } #endPair .seal.heu img { width:290px; }
+#endPair { position:absolute; left:0; right:0; top:520px; display:flex; align-items:center; justify-content:center; gap:44px; }
+#endPair .seal { display:flex; align-items:center; justify-content:center; transform-origin:50% 50%; filter:drop-shadow(0 16px 40px rgba(0,0,0,.4)); }
+#endPair .seal img { width:420px; } #endPair .seal.heu img { width:290px; }
 #endPair .x { font-size:90px; font-weight:700; color:var(--red); transform-origin:50% 50%; }
 #endT1 { position:absolute; left:0; right:0; top:920px; text-align:center; font-size:92px; font-weight:700; letter-spacing:-.03em; }
 #endT2 { position:absolute; left:0; right:0; top:1040px; text-align:center; font-size:42px; font-weight:500; color:rgba(255,255,255,.8); }
@@ -110,10 +108,9 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 </head>
 <body>
 <div id="stage">
-  <div id="bg"><img id="bgIm" alt=""></div>
-  <div id="bgTint"></div>
-  <div id="fg"><img id="fgIm" alt=""></div>
-  <div id="fgFrame"></div>
+  <div id="media"><img id="im" alt=""></div>
+  <div id="dark"></div>
+  <div id="grad"></div>
   <div id="snow"></div>
 
   <div class="layer" id="Lhook">
@@ -130,7 +127,7 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
   </div>
 
   <div class="layer" id="Luni">
-    <div id="pair"><div class="seal" id="sealA"><img src="assets/logo.png" alt=""></div><div class="link" id="pairLink"></div><div class="seal heu" id="sealH"><img src="assets/img/heu_logo.png" alt=""></div></div>
+    <div id="pair"><div class="seal" id="sealA"><img src="assets/logo_wide_white.png" alt="" style="height:auto;width:360px"></div><div class="link" id="pairLink"></div><div class="seal heu" id="sealH"><img src="assets/img/heu_logo.png" alt=""></div></div>
     <div id="u1" class="cap">Harbin<br>Engineering<br>University</div>
     <div id="u2"><div class="chip white">AIFU hamkor universiteti</div></div>
   </div>
@@ -167,7 +164,7 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 
   <div id="end">
     <div id="endGrid"></div>
-    <div id="endPair"><div class="seal" id="eA"><img src="assets/logo.png" alt=""></div><div class="x" id="eX">+</div><div class="seal heu" id="eH"><img src="assets/img/heu_logo.png" alt=""></div></div>
+    <div id="endPair"><div class="seal" id="eA"><img src="assets/logo_wide_white.png" alt=""></div><div class="x" id="eX">+</div><div class="seal heu" id="eH"><img src="assets/img/heu_logo.png" alt=""></div></div>
     <div id="endT1">AIFU → Harbin</div>
     <div id="endT2">Hamkor universitetlar bilan dunyo bo‘ylab</div>
     <div id="endChip"><div class="chip">aifu.uz</div></div>
@@ -175,7 +172,7 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
     <div id="endUni">Aniq va ijtimoiy fanlar universiteti</div>
   </div>
 
-  <div id="tab"><img src="assets/logo.png" alt=""></div>
+  <div id="tab"><img src="assets/logo_wide_white.png" alt=""></div>
   <div id="flash"></div>
 </div>
 <script src="shots.js"></script>
@@ -197,8 +194,8 @@ const set = (el, p, v) => { const c = el.__c || (el.__c = {}); if (c[p] !== v) {
 const pending = [];
 function setSrc(img, src) { if (img.__src === src) return; img.__src = src; img.src = src; pending.push(img.decode().catch(() => {})); }
 
-/* ───── footage: sharp 16:9 band + blurred full-frame copy ───── */
-const fgIm = $('#fgIm'), bgIm = $('#bgIm'), fg = $('#fg'), fgFrame = $('#fgFrame');
+/* ───── footage: full screen ───── */
+const im = $('#im');
 const COUNT = window.FRAMECOUNT || {};
 const SECTION = new Set([DROP, T.HEU, T.PROG, T.SEL, T.ST1, T.ST2, T.ST3, T.BON]);
 function frameSrc(i, t) {
@@ -206,31 +203,19 @@ function frameSrc(i, t) {
   return `frames/s${String(i).padStart(2, '0')}/${String(n).padStart(4, '0')}.jpg`;
 }
 function shotAt(t) { let k = 0; SHOTS.forEach((s, i) => { if (t >= s.t0) k = i; }); return k; }
-// band placement per section: [top, scale]
-function band(t) {
-  if (t < DROP) return [440, 1];
-  if (t < T.HEU) return [640, 1];
-  if (t < T.PROG) return [520, 1];
-  if (t < T.SEL) return [600, 1];
-  if (t < T.ST1) return [420, 1];
-  if (t < T.BON) return [440, .8];
-  return [560, 1];
-}
 function media(t) {
   const hide = t >= T.END + .35;
-  for (const el of [fg, $('#bg'), fgFrame]) set(el, 'visibility', hide ? 'hidden' : 'visible');
-  if (hide) return;
-  const i = shotAt(t), s = SHOTS[i], src = frameSrc(i, t);
-  setSrc(fgIm, src); setSrc(bgIm, src);
-  let z = lerp(s.z0, s.z1, easeInOut(prog(t, s.t0, s.t1 - s.t0)));
-  if (SECTION.has(s.t0) && t - s.t0 < .22 && s.t0 > 0) z *= lerp(1.12, 1, easeOut(prog(t, s.t0, .22)));
+  set(im, 'visibility', hide ? 'hidden' : 'visible'); if (hide) return;
+  const i = shotAt(t), s = SHOTS[i];
+  setSrc(im, frameSrc(i, t));
+  let z = lerp(s.z0, s.z1, easeInOut(prog(t, s.t0, s.t1 - s.t0))), blur = 0;
+  if (SECTION.has(s.t0) && t - s.t0 < .22 && s.t0 > 0) { const e = easeOut(prog(t, s.t0, .22)); z *= lerp(1.14, 1, e); blur = (1 - e) * 10; }
   else if (t - s.t0 < .25 && s.t0 > 0) z *= lerp(1.05, 1, easeOut(prog(t, s.t0, .25)));
-  set(fgIm, 'transform', `scale(${z.toFixed(4)})`);
-  set(bgIm, 'transform', `scale(${(z * 1.05).toFixed(4)})`);
-  let [top, sc] = band(t);
-  for (const k of [DROP, T.HEU, T.PROG, T.SEL, T.ST1, T.BON]) if (t >= k && t < k + .4) { const e = easeInOut(prog(t, k, .4)), [pt, ps] = band(k - .01); top = lerp(pt, top, e); sc = lerp(ps, sc, e); }
-  set(fg, 'transform', `translate3d(${((1 - sc) * 650 - 0).toFixed(1)}px,${top.toFixed(1)}px,0) scale(${sc.toFixed(3)})`); set(fg, 'transformOrigin', '0 0');
-  set(fgFrame, 'transform', `translate3d(${((1 - sc) * 540).toFixed(1)}px,${top.toFixed(1)}px,0) scale(${sc.toFixed(3)})`); set(fgFrame, 'transformOrigin', '0 0');
+  set(im, 'transform', `scale(${z.toFixed(4)})`);
+  set(im, 'filter', `contrast(1.05) saturate(1.1)${blur > .3 ? ` blur(${blur.toFixed(1)}px)` : ''}`);
+  let dk = s.dark || 0;
+  if (t >= T.ST1 && t < T.BON) dk = Math.max(dk, .45);
+  set($('#dark'), 'opacity', dk.toFixed(3));
 }
 
 /* ───── snow ───── */

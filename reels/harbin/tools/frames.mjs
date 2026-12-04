@@ -1,7 +1,6 @@
-// Extracts each shot as 16:9 JPEG frames (1300×731, 30 fps) into src/frames/sNN/ and writes src/frames/counts.js.
-// Sources: src/assets/clips/<clip>.mp4 or src/assets/img/<clip> (still: one frame). For `news` clips (China News
-// Service videos with burned-in captions) the frame is the 16:9 region above the captions: y 10–72 %, centred at cx.
-// Usage: node tools/frames.mjs [onlyShotIndex]
+// Extracts each shot as 1080×1920 JPEG frames (30 fps) into src/frames/sNN/ and writes src/frames/counts.js.
+// Sources: src/assets/clips/<clip>.mp4 or src/assets/img/<clip> (still: one frame). The 9:16 window is the full
+// source height, centred horizontally at cx (0..1). Usage: node tools/frames.mjs [onlyShotIndex]
 import { readFileSync, mkdirSync, rmSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -19,11 +18,8 @@ SHOTS.forEach((s, i) => {
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   const still = /\.(jpe?g|png|webp)$/i.test(s.clip);
   const src = join(root, 'src', 'assets', still ? 'img' : 'clips', still ? s.clip : s.clip + '.mp4');
-  const cx = s.cx ?? .5;
-  const crop = s.news
-    ? `crop='ih*0.60*16/9':'ih*0.60':'(iw-ow)*${cx}':'ih*0.10'`
-    : `crop='min(iw,ih*16/9)':'min(ih,iw*9/16)':'(iw-ow)*${cx}':'(ih-oh)/2'`;
-  const vf = `${crop},scale=1300:731:flags=lanczos,setsar=1`;
+  const crop = `crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*${s.cx ?? .5}':'(ih-oh)*${s.cy ?? .5}'`;
+  const vf = `${crop},scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:3:3:0,setsar=1`;
   const args = still
     ? ['-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-frames:v', '1', '-vf', vf, '-q:v', '2', join(dir, '0001.jpg')]
     : ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(s.vs), '-i', src, '-t', String(s.t1 - s.t0 + .15), '-vf', `fps=30,${vf}`, '-q:v', '2', join(dir, '%04d.jpg')];
