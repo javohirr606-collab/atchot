@@ -124,30 +124,26 @@ def sparkle(level=-24, d=.9):
 
 W = lambda t, lvl=-16, d=.38: place(sfx, whoosh(d, level=lvl), t - d * .55)
 
-place(sfx, jet(2.7, -15), 0.0)                                   # hook: take-off
-for i, ts in enumerate([.5 + i * .09 for i in range(6)]):        # HARBIN letters
-    place(sfx, pop(-22, 900 + i * 60), ts)
-place(sfx, pop(-16, 1200), 1.27)
+place(sfx, sparkle(-22, 1.5), 0.0)                               # hook over the ice slides
+place(sfx, pop(-16, 760), .15); place(sfx, whoosh(.4, 300, 2800, -17), .3); place(sfx, pop(-16, 1200), 1.25)
 place(sfx, riser(1.5, -18), DROP - 1.5)
 place(sfx, boom(-6), DROP); place(sfx, sparkle(-20, 1.2), DROP + .05)
-for k in range(2, 16, 2):                                        # montage cuts on beats
+for k in range(2, 14, 2):                                        # montage cuts on beats
     W(DROP + k * BEAT, -21, .32)
 place(sfx, pop(-16, 760), DROP + .6)                             # −30° chip
-W(DROP + 8 * BEAT, -17)
-for key, lvl in (('HEU', -8), ('PROG', -11), ('SEL', -9), ('FREE', -10), ('BON', -8)):
+W(DROP + 7 * BEAT, -17)
+for key, lvl in (('HEU', -8), ('PROG', -11), ('SEL', -9), ('BON', -8)):
     W(T[key], -14, .45); place(sfx, boom(lvl, 100, 42, .9), T[key] + .03)
 place(sfx, pop(-16, 760), T['HEU'] + .15); place(sfx, pop(-15, 660), T['HEU'] + .5); place(sfx, pop(-18, 990), T['HEU'] + 1.05)
 place(sfx, pop(-16, 760), T['PROG'] + .13)
 for d_ in (1.0, 1.6):
     W(T['PROG'] + d_, -22, .3)
-place(sfx, boom(-9, 140, 50, .7), T['SEL'] + .38); place(sfx, sparkle(-22, .8), T['SEL'] + .4)   # "3"
-place(sfx, pop(-16, 990), T['SEL'] + 1.2)
+place(sfx, boom(-9, 140, 50, .7), T['SEL'] + .58); place(sfx, sparkle(-22, .8), T['SEL'] + .6)   # "3"
+place(sfx, pop(-16, 990), T['SEL'] + .95)
 place(sfx, riser(1.6, -19), EG - 1.6)
 for key in ('ST1', 'ST2', 'ST3'):                                # student cards
     t0 = T[key]; W(t0, -15, .4); place(sfx, boom(-12, 120, 48, .6), t0 + .06); place(sfx, pop(-17, 880), t0 + .3)
-for d_ in (.9, 1.3):
-    place(sfx, pop(-15, 700), T['FREE'] + d_ + .05); W(T['FREE'] + d_, -22, .3)
-place(sfx, pop(-17, 990), T['BON'] + 1.15)
+place(sfx, pop(-17, 990), T['BON'] + 1.05)
 W(END, -14, .5); place(sfx, boom(-10, 100, 42, 1.0), END + .25); place(sfx, chime(-19), END + .45); place(sfx, pop(-15, 660), END + .65); place(sfx, pop(-16, 760), END + 1.02)
 
 mix = bus_p + bus_e + sfx

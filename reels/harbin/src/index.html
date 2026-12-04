@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keyingi bekat Harbin</title>
+<title>Harbin 3 talaba</title>
 <style>
-/* 1080×1920 reel. Brand: #FF0158, #002E60, white; Inter. Winter accent: ice blue. */
+/* 1080×1920 reel. Brand: #FF0158, #002E60, white; Inter. Footage is 16:9: sharp in the middle band, blurred behind. */
 :root { --navy:#002E60; --red:#FF0158; --ice:#9FE1FF; --font:"AIFU Sans","Helvetica Neue",Helvetica,Arial,sans-serif; }
 @font-face { font-family:"AIFU Sans"; font-weight:400; font-display:block; src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F,U+2212; }
 @font-face { font-family:"AIFU Sans"; font-weight:400; font-display:block; src:url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range:U+0100-02BA,U+02BD-02FF; }
@@ -15,14 +15,16 @@
 @font-face { font-family:"AIFU Sans"; font-weight:700; font-display:block; src:url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range:U+0100-02BA,U+02BD-02FF; }
 
 html,body { margin:0; height:100%; background:#000; overflow:hidden; }
-#stage { position:absolute; left:50%; top:50%; width:1080px; height:1920px; overflow:hidden; background:#000;
+#stage { position:absolute; left:50%; top:50%; width:1080px; height:1920px; overflow:hidden; background:#001a3a;
   transform-origin:50% 50%; font-family:var(--font); color:#fff; -webkit-font-smoothing:antialiased; }
 #stage * { box-sizing:border-box; }
 .abs { position:absolute; }
-#media { position:absolute; inset:0; overflow:hidden; }
-#media img { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:50% 50%; }
-#dark { position:absolute; inset:0; background:#00142e; opacity:0; }
-#grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 55%, rgba(0,10,30,.6) 100%); }
+#bg { position:absolute; inset:0; overflow:hidden; }
+#bg img { position:absolute; left:-240px; top:-140px; width:1560px; height:2200px; object-fit:cover; filter:blur(34px) brightness(.55) saturate(1.2); transform-origin:50% 50%; }
+#bgTint { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,20,50,.55) 0%, rgba(0,20,50,.15) 35%, rgba(0,20,50,.15) 65%, rgba(0,20,50,.7) 100%); }
+#fg { position:absolute; left:-110px; top:0; width:1300px; height:731px; overflow:hidden; }
+#fg img { position:absolute; left:0; top:0; width:1300px; height:731px; transform-origin:50% 50%; }
+#fgFrame { position:absolute; left:0; top:0; width:1080px; height:731px; box-shadow:0 30px 90px rgba(0,0,0,.5); pointer-events:none; }
 #snow { position:absolute; inset:0; pointer-events:none; }
 .flake { position:absolute; border-radius:50%; background:#fff; }
 
@@ -30,86 +32,75 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 #tab img { position:absolute; left:16px; top:26px; width:80px; }
 
 .layer { position:absolute; left:0; top:0; width:1080px; height:1920px; display:none; }
-.cap { font-weight:700; letter-spacing:-.03em; line-height:.96; white-space:nowrap; text-transform:uppercase; text-shadow:0 6px 34px rgba(0,0,0,.55); }
-.lbl { font-size:50px; font-weight:500; letter-spacing:-.005em; color:rgba(255,255,255,.9); white-space:nowrap; text-shadow:0 3px 18px rgba(0,0,0,.6); }
-.chip { display:inline-flex; align-items:center; gap:18px; height:96px; padding:0 34px; background:var(--red); font-size:52px; font-weight:700; letter-spacing:.02em; white-space:nowrap; text-transform:uppercase; }
+.cap { font-weight:700; letter-spacing:-.03em; line-height:.96; white-space:nowrap; text-transform:uppercase; text-shadow:0 6px 34px rgba(0,0,0,.5); }
+.sub { font-size:50px; font-weight:500; line-height:1.25; color:rgba(255,255,255,.92); text-shadow:0 3px 18px rgba(0,0,0,.5); }
+.sub b { color:var(--ice); font-weight:700; }
+.chip { display:inline-flex; align-items:center; gap:18px; height:96px; padding:0 34px; background:var(--red); font-size:50px; font-weight:700; letter-spacing:.02em; white-space:nowrap; text-transform:uppercase; }
 .chip.ice { background:var(--ice); color:var(--navy); }
 .chip.white { background:#fff; color:var(--navy); }
 .chip svg { width:52px; height:52px; flex:none; }
-.pin { position:absolute; transform-origin:50% 50%; }
 
-/* hook */
-#h1 { position:absolute; left:0; right:0; top:560px; text-align:center; font-size:54px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.9); text-shadow:0 3px 18px rgba(0,0,0,.6); }
-#h2 { position:absolute; left:0; right:0; top:640px; text-align:center; font-size:250px; font-weight:700; letter-spacing:-.04em; line-height:1; text-shadow:0 10px 50px rgba(0,0,0,.55); }
-#h2 span { display:inline-block; }
-#h3 { position:absolute; left:50%; top:930px; transform-origin:50% 50%; }
+/* hook: the news first */
+#h0 { position:absolute; left:50%; top:280px; transform-origin:50% 50%; }
+#h1 { position:absolute; left:40px; right:40px; top:1230px; text-align:center; font-size:112px; line-height:1.0; }
+#h1 b { color:var(--ice); }
+#h2 { position:absolute; left:50%; top:1570px; transform-origin:50% 50%; }
 
-/* montage */
-#m1 { position:absolute; left:64px; top:1180px; font-size:150px; }
-#m1 .echo { position:absolute; left:0; top:0; color:transparent; -webkit-text-stroke:2.5px rgba(255,255,255,.8); }
-#m2 { position:absolute; left:64px; top:1350px; transform-origin:0 50%; }
-#m3 { position:absolute; left:64px; top:1150px; max-width:950px; font-size:60px; font-weight:700; line-height:1.1; letter-spacing:-.02em; text-shadow:0 4px 24px rgba(0,0,0,.6); white-space:normal; }
-#m3 b { color:var(--ice); }
+/* Harbin */
+#m0 { position:absolute; left:0; right:0; top:320px; text-align:center; font-size:52px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; text-shadow:0 3px 18px rgba(0,0,0,.5); }
+#m1 { position:absolute; left:0; right:0; top:400px; text-align:center; font-size:150px; }
+#m2 { position:absolute; left:50%; top:1470px; transform-origin:50% 50%; }
+#m3 { position:absolute; left:80px; right:80px; top:1440px; text-align:center; }
 
 /* university */
-#u0 { position:absolute; left:64px; top:1030px; }
-#u1 { position:absolute; left:64px; top:1150px; font-size:112px; line-height:.98; }
-#u2 { position:absolute; left:64px; top:1500px; }
-#pair { position:absolute; left:64px; top:430px; display:flex; align-items:center; gap:26px; }
+#pair { position:absolute; left:50%; top:250px; margin-left:-260px; width:520px; display:flex; align-items:center; justify-content:center; gap:26px; }
 #pair .seal { width:200px; height:200px; border-radius:50%; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
-#pair .seal img { width:150px; }
-#pair .seal.heu img { width:200px; }
-#pair .link { width:90px; height:10px; background:var(--red); transform-origin:0 50%; }
-#endPair { position:absolute; left:50%; top:470px; width:720px; margin-left:-360px; display:flex; align-items:center; justify-content:center; gap:40px; }
-#endPair .seal { width:290px; height:290px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
-#endPair .seal img { width:205px; } #endPair .seal.heu img { width:290px; }
-#endPair .x { font-size:90px; font-weight:700; color:var(--red); transform-origin:50% 50%; }
-#uline { position:absolute; left:64px; top:1130px; width:140px; height:10px; background:var(--red); transform-origin:0 50%; }
+#pair .seal img { width:150px; } #pair .seal.heu img { width:200px; }
+#pair .link { width:70px; height:10px; background:var(--red); transform-origin:0 50%; }
+#u1 { position:absolute; left:0; right:0; top:1300px; text-align:center; font-size:96px; line-height:.98; }
+#u2 { position:absolute; left:50%; top:1590px; transform-origin:50% 50%; }
 
 /* programme */
-#p0 { position:absolute; left:64px; top:430px; }
-#p1 { position:absolute; left:64px; top:560px; font-size:122px; line-height:.95; }
+#p0 { position:absolute; left:50%; top:270px; transform-origin:50% 50%; }
+#p1 { position:absolute; left:0; right:0; top:390px; text-align:center; font-size:104px; line-height:.96; }
 #p1 b { color:var(--ice); }
-#prow { position:absolute; left:64px; top:900px; display:flex; flex-direction:column; gap:22px; }
-.fact { display:flex; align-items:center; gap:26px; height:120px; padding:0 32px; background:rgba(255,255,255,.1); border-left:12px solid var(--red); backdrop-filter:blur(10px); font-size:50px; font-weight:500; white-space:nowrap; transform-origin:0 50%; }
-.fact b { font-weight:700; }
-.fact svg { width:54px; height:54px; flex:none; }
+#prow { position:absolute; left:64px; right:64px; top:1390px; display:flex; flex-direction:column; gap:20px; align-items:center; }
+.fact { display:flex; align-items:center; gap:24px; height:110px; padding:0 34px; background:rgba(255,255,255,.12); border-left:12px solid var(--red); backdrop-filter:blur(10px); font-size:46px; font-weight:500; white-space:nowrap; transform-origin:50% 50%; }
+.fact b { font-weight:700; color:var(--ice); }
+.fact svg { width:52px; height:52px; flex:none; }
 
 /* selection */
-#s0 { position:absolute; left:0; right:0; top:540px; text-align:center; font-size:56px; font-weight:500; letter-spacing:-.01em; color:rgba(255,255,255,.9); text-shadow:0 3px 18px rgba(0,0,0,.6); }
-#s1 { position:absolute; left:0; right:0; top:640px; text-align:center; font-size:420px; font-weight:700; letter-spacing:-.06em; line-height:1; color:var(--red); text-shadow:0 10px 60px rgba(0,0,0,.5); }
-#s2 { position:absolute; left:0; right:0; top:1100px; text-align:center; font-size:112px; line-height:1; }
-#s3 { position:absolute; left:50%; top:1250px; transform-origin:50% 50%; }
-#sarrows { position:absolute; left:0; right:0; top:470px; text-align:center; }
+#s0 { position:absolute; left:60px; right:60px; top:270px; text-align:center; font-size:52px; font-weight:500; line-height:1.25; text-shadow:0 3px 18px rgba(0,0,0,.5); }
+#s1 { position:absolute; left:0; right:0; top:1190px; text-align:center; font-size:380px; font-weight:700; letter-spacing:-.06em; line-height:1; color:var(--red); text-shadow:0 10px 60px rgba(0,0,0,.5); }
+#s2 { position:absolute; left:0; right:0; top:1590px; text-align:center; font-size:100px; line-height:1; }
 
-/* student cards */
-#card { position:absolute; left:64px; right:64px; top:1080px; }
-#cNum { position:absolute; left:0; top:-70px; width:150px; height:150px; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:84px; font-weight:700; transform-origin:50% 50%; }
-#cBox { position:absolute; left:0; right:0; top:100px; background:#fff; color:var(--navy); padding:150px 40px 40px 40px; transform-origin:0 0; }
-#cName { font-size:72px; font-weight:700; letter-spacing:-.03em; line-height:1; white-space:nowrap; }
-#cField { margin-top:22px; font-size:44px; font-weight:500; color:rgba(0,46,96,.75); line-height:1.2; }
+/* student cards: below a smaller band */
+#cTop { position:absolute; left:50%; top:280px; transform-origin:50% 50%; }
+#card { position:absolute; left:64px; right:64px; top:1130px; }
+#cNum { position:absolute; left:50%; top:-80px; width:160px; height:160px; margin-left:-80px; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:90px; font-weight:700; transform-origin:50% 50%; box-shadow:0 14px 40px rgba(0,0,0,.35); }
+#cBox { position:absolute; left:0; right:0; top:0; background:#fff; color:var(--navy); padding:120px 40px 50px 40px; text-align:center; transform-origin:50% 50%; box-shadow:0 30px 90px rgba(0,0,0,.45); }
+#cName { font-size:78px; font-weight:700; letter-spacing:-.03em; line-height:1.05; }
+#cField { margin-top:22px; font-size:44px; font-weight:500; color:rgba(0,46,96,.8); line-height:1.2; }
 #cTag { margin-top:34px; }
-#cTag .chip { height:76px; font-size:38px; padding:0 24px; }
+#cTag .chip { height:76px; font-size:38px; padding:0 26px; }
 #cBar { position:absolute; left:0; bottom:0; height:14px; background:var(--red); transform-origin:0 50%; }
-
-/* covered */
-#f0 { position:absolute; left:64px; top:520px; font-size:118px; line-height:.95; }
-#flist { position:absolute; left:64px; top:880px; display:flex; flex-direction:column; gap:26px; }
-#f2 { position:absolute; left:64px; top:1250px; max-width:950px; font-size:54px; font-weight:500; line-height:1.2; color:rgba(255,255,255,.92); text-shadow:0 3px 18px rgba(0,0,0,.6); white-space:normal; }
-#f2 b { color:var(--ice); font-weight:700; }
+#cDots { position:absolute; left:0; right:0; top:1040px; display:flex; justify-content:center; gap:22px; }
+#cDots i { display:block; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.35); }
+#cDots i.on { background:var(--red); }
 
 /* bon voyage */
-#b0 { position:absolute; left:0; right:0; top:600px; text-align:center; font-size:66px; font-weight:500; letter-spacing:-.01em; text-shadow:0 3px 18px rgba(0,0,0,.6); }
-#b1 { position:absolute; left:0; right:0; top:700px; text-align:center; font-size:230px; line-height:.95; }
-#b1 b { color:var(--ice); }
-#b2 { position:absolute; left:50%; top:1230px; transform-origin:50% 50%; }
+#b0 { position:absolute; left:0; right:0; top:330px; text-align:center; font-size:62px; font-weight:500; text-shadow:0 3px 18px rgba(0,0,0,.5); }
+#b1 { position:absolute; left:0; right:0; top:1330px; text-align:center; font-size:170px; line-height:1; }
+#b2 { position:absolute; left:50%; top:1545px; transform-origin:50% 50%; }
 
 /* end card */
 #end { position:absolute; inset:0; background:var(--navy); display:none; overflow:hidden; }
 #endGrid { position:absolute; inset:-40px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px); }
-#endLogo { display:none; position:absolute; left:50%; top:520px; width:330px; height:330px; margin-left:-165px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); }
-#endLogo img { position:absolute; left:50%; top:50%; width:230px; transform:translate(-50%,-50%); }
-#endT1 { position:absolute; left:0; right:0; top:880px; text-align:center; font-size:92px; font-weight:700; letter-spacing:-.03em; }
+#endPair { position:absolute; left:50%; top:520px; width:720px; margin-left:-360px; display:flex; align-items:center; justify-content:center; gap:40px; }
+#endPair .seal { width:290px; height:290px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
+#endPair .seal img { width:205px; } #endPair .seal.heu img { width:290px; }
+#endPair .x { font-size:90px; font-weight:700; color:var(--red); transform-origin:50% 50%; }
+#endT1 { position:absolute; left:0; right:0; top:920px; text-align:center; font-size:92px; font-weight:700; letter-spacing:-.03em; }
 #endT2 { position:absolute; left:0; right:0; top:1040px; text-align:center; font-size:42px; font-weight:500; color:rgba(255,255,255,.8); }
 #endChip { position:absolute; left:50%; top:1150px; transform-origin:50% 50%; }
 #endPh { position:absolute; left:0; right:0; top:1300px; text-align:center; font-size:64px; font-weight:700; letter-spacing:.02em; }
@@ -119,67 +110,59 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 </head>
 <body>
 <div id="stage">
-  <div id="media"><img id="im" alt=""></div>
-  <div id="dark"></div>
-  <div id="grad"></div>
+  <div id="bg"><img id="bgIm" alt=""></div>
+  <div id="bgTint"></div>
+  <div id="fg"><img id="fgIm" alt=""></div>
+  <div id="fgFrame"></div>
   <div id="snow"></div>
 
   <div class="layer" id="Lhook">
-    <div id="h1">Keyingi bekat</div>
-    <div id="h2"><span>H</span><span>A</span><span>R</span><span>B</span><span>I</span><span>N</span></div>
-    <div id="h3"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" fill="#fff"/></svg>Xitoy</div></div>
+    <div id="h0"><div class="chip white"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.6V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.4l-7 3.8-7-3.8z" fill="#002E60"/></svg>AIFU yangiliklari</div></div>
+    <div id="h1" class="cap">3 talabamiz<br><b>Xitoyga</b><br>ketmoqda</div>
+    <div id="h2"><div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" fill="#fff"/></svg>Harbin</div></div>
   </div>
 
   <div class="layer" id="Lmont">
-    <div id="m1" class="cap"><div class="echo">Muz shahri</div>Muz shahri</div>
-    <div id="m2"><div class="chip ice"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M4 17L20 7M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M4 7l4-1M4 7l1 4M20 17l-4 1M20 17l-1-4M4 17l4 1M4 17l1-4M20 7l-4-1M20 7l-1 4" fill="none" stroke="#002E60" stroke-width="2" stroke-linecap="round"/></svg>−30 °C</div></div>
-    <div id="m3">Dunyoga mashhur <b>muz va qor haykallari</b> festivali shu yerda</div>
+    <div id="m0">Manzil</div>
+    <div id="m1" class="cap">Harbin</div>
+    <div id="m2"><div class="chip ice"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M4 17L20 7M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M4 7l4-1M4 7l1 4M20 17l-4 1M20 17l-1-4M4 17l4 1M4 17l1-4M20 7l-4-1M20 7l-1 4" fill="none" stroke="#002E60" stroke-width="2" stroke-linecap="round"/></svg>Muz shahri · −30 °C</div></div>
+    <div id="m3" class="sub">Dunyoga mashhur <b>muz va qor haykallari</b> festivali shu yerda o‘tadi</div>
   </div>
 
   <div class="layer" id="Luni">
     <div id="pair"><div class="seal" id="sealA"><img src="assets/logo.png" alt=""></div><div class="link" id="pairLink"></div><div class="seal heu" id="sealH"><img src="assets/img/heu_logo.png" alt=""></div></div>
-    <div id="u0"><div class="chip white">Hamkor universitet</div></div>
-    <div id="uline"></div>
     <div id="u1" class="cap">Harbin<br>Engineering<br>University</div>
-    <div id="u2"><div class="chip ice"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.6V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.4l-7 3.8-7-3.8z" fill="#002E60"/></svg>Xitoy · Harbin</div></div>
+    <div id="u2"><div class="chip white">AIFU hamkor universiteti</div></div>
   </div>
 
   <div class="layer" id="Lprog">
-    <div id="p0"><div class="chip">Qishki dastur</div></div>
-    <div id="p1" class="cap">Bir oy<br><b>Harbinda</b><br>tahsil</div>
+    <div id="p0"><div class="chip">Qishki ta’lim dasturi</div></div>
+    <div id="p1" class="cap">Bir oy<br><b>Harbinda</b> o‘qish</div>
     <div id="prow">
       <div class="fact" id="pf0"><svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Dekabr 2026 — yanvar 2027</span></div>
-      <div class="fact" id="pf1"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Xalqaro muhitda bilim va ko‘nikma</span></div>
+      <div class="fact" id="pf1"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FF0158"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8"/></svg><span>O‘qish va yotoqxona — <b>bepul</b></span></div>
     </div>
   </div>
 
   <div class="layer" id="Lsel">
-    <div id="s0">Butun dunyodan arizalar · tanlov · natija</div>
+    <div id="s0">Dunyoning turli mamlakatlaridan<br>arizalar topshirildi. Tanlovdan o‘tganlar:</div>
     <div id="s1">3</div>
-    <div id="s2" class="cap">talabamiz</div>
-    <div id="s3"><div class="chip ice">Tanlovdan o‘tdi</div></div>
+    <div id="s2" class="cap">AIFU talabasi</div>
   </div>
 
   <div class="layer" id="Lcard">
+    <div id="cTop"><div class="chip white">Tanlovdan o‘tganlar</div></div>
+    <div id="cDots"><i></i><i></i><i></i></div>
     <div id="card">
-      <div id="cNum">1</div>
       <div id="cBox"><div id="cName"></div><div id="cField"></div><div id="cTag"><div class="chip">AIFU talabasi</div></div><div id="cBar"></div></div>
+      <div id="cNum">1</div>
     </div>
-  </div>
-
-  <div class="layer" id="Lfree">
-    <div id="f0" class="cap">Hamkor<br>universitet<br>qoplaydi</div>
-    <div id="flist">
-      <div class="fact" id="ff0"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FF0158"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8"/></svg><b>Ta’lim</b></div>
-      <div class="fact" id="ff1"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FF0158"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8"/></svg><b>Yotoqxona</b></div>
-    </div>
-    <div id="f2">Talabalarimiz uchun <b>to‘liq bepul</b></div>
   </div>
 
   <div class="layer" id="Lbon">
-    <div id="b0">Talabalarimizni tabriklaymiz</div>
-    <div id="b1" class="cap">Oq yo‘l,<br><b>Harbin!</b></div>
-    <div id="b2"><div class="chip white"><svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zM22.1 9.6c-.3-1.1-1.4-1.7-2.5-1.4l-5.2 1.4L7.6 3.3 5.6 4l4.1 7.1-4.9 1.3-1.9-1.5-1.5.4 2.4 4.2 15.6-4.2c1-.3 1.6-1.5 1.3-2.5z" fill="#002E60"/></svg>Yaqin kunlarda jo‘naydi</div></div>
+    <div id="b0">Talabalarimizni tabriklaymiz!</div>
+    <div id="b1" class="cap">Oq yo‘l!</div>
+    <div id="b2"><div class="chip white"><svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zM22.1 9.6c-.3-1.1-1.4-1.7-2.5-1.4l-5.2 1.4L7.6 3.3 5.6 4l4.1 7.1-4.9 1.3-1.9-1.5-1.5.4 2.4 4.2 15.6-4.2c1-.3 1.6-1.5 1.3-2.5z" fill="#002E60"/></svg>Yaqin kunlarda jo‘nashadi</div></div>
   </div>
 
   <div id="end">
@@ -214,48 +197,57 @@ const set = (el, p, v) => { const c = el.__c || (el.__c = {}); if (c[p] !== v) {
 const pending = [];
 function setSrc(img, src) { if (img.__src === src) return; img.__src = src; img.src = src; pending.push(img.decode().catch(() => {})); }
 
-/* ───── footage ───── */
-const im = $('#im');
+/* ───── footage: sharp 16:9 band + blurred full-frame copy ───── */
+const fgIm = $('#fgIm'), bgIm = $('#bgIm'), fg = $('#fg'), fgFrame = $('#fgFrame');
 const COUNT = window.FRAMECOUNT || {};
-const SECTION = new Set([DROP, T.HEU, T.PROG, T.SEL, T.ST1, T.ST2, T.ST3, T.FREE, T.BON]);
+const SECTION = new Set([DROP, T.HEU, T.PROG, T.SEL, T.ST1, T.ST2, T.ST3, T.BON]);
 function frameSrc(i, t) {
   const s = SHOTS[i]; const n = Math.min(COUNT[i] || 1, Math.max(1, Math.floor((t - s.t0) * FPS + 1e-6) + 1));
   return `frames/s${String(i).padStart(2, '0')}/${String(n).padStart(4, '0')}.jpg`;
 }
 function shotAt(t) { let k = 0; SHOTS.forEach((s, i) => { if (t >= s.t0) k = i; }); return k; }
+// band placement per section: [top, scale]
+function band(t) {
+  if (t < DROP) return [440, 1];
+  if (t < T.HEU) return [640, 1];
+  if (t < T.PROG) return [520, 1];
+  if (t < T.SEL) return [600, 1];
+  if (t < T.ST1) return [420, 1];
+  if (t < T.BON) return [440, .8];
+  return [560, 1];
+}
 function media(t) {
-  if (t >= T.END + .35) { set(im, 'visibility', 'hidden'); return; }
-  set(im, 'visibility', 'visible');
-  const i = shotAt(t), s = SHOTS[i];
-  setSrc(im, frameSrc(i, t));
+  const hide = t >= T.END + .35;
+  for (const el of [fg, $('#bg'), fgFrame]) set(el, 'visibility', hide ? 'hidden' : 'visible');
+  if (hide) return;
+  const i = shotAt(t), s = SHOTS[i], src = frameSrc(i, t);
+  setSrc(fgIm, src); setSrc(bgIm, src);
   let z = lerp(s.z0, s.z1, easeInOut(prog(t, s.t0, s.t1 - s.t0)));
-  let blur = 0;
-  if (SECTION.has(s.t0) && t - s.t0 < .22 && s.t0 > 0) { const e = easeOut(prog(t, s.t0, .22)); z *= lerp(1.16, 1, e); blur = (1 - e) * 12; }
-  else if (t - s.t0 < .25 && s.t0 > 0) z *= lerp(1.06, 1, easeOut(prog(t, s.t0, .25)));
-  set(im, 'transform', `scale(${z.toFixed(4)})`);
-  set(im, 'filter', `contrast(1.05) saturate(1.1)${blur > .3 ? ` blur(${blur.toFixed(1)}px)` : ''}`);
-  set($('#dark'), 'opacity', String(s.dark || 0));
+  if (SECTION.has(s.t0) && t - s.t0 < .22 && s.t0 > 0) z *= lerp(1.12, 1, easeOut(prog(t, s.t0, .22)));
+  else if (t - s.t0 < .25 && s.t0 > 0) z *= lerp(1.05, 1, easeOut(prog(t, s.t0, .25)));
+  set(fgIm, 'transform', `scale(${z.toFixed(4)})`);
+  set(bgIm, 'transform', `scale(${(z * 1.05).toFixed(4)})`);
+  let [top, sc] = band(t);
+  for (const k of [DROP, T.HEU, T.PROG, T.SEL, T.ST1, T.BON]) if (t >= k && t < k + .4) { const e = easeInOut(prog(t, k, .4)), [pt, ps] = band(k - .01); top = lerp(pt, top, e); sc = lerp(ps, sc, e); }
+  set(fg, 'transform', `translate3d(${((1 - sc) * 650 - 0).toFixed(1)}px,${top.toFixed(1)}px,0) scale(${sc.toFixed(3)})`); set(fg, 'transformOrigin', '0 0');
+  set(fgFrame, 'transform', `translate3d(${((1 - sc) * 540).toFixed(1)}px,${top.toFixed(1)}px,0) scale(${sc.toFixed(3)})`); set(fgFrame, 'transformOrigin', '0 0');
 }
 
 /* ───── snow ───── */
 const FL = [];
-for (let i = 0; i < 70; i++) { const d = document.createElement('div'); d.className = 'flake'; const r = 3 + (i * 7) % 9; d.style.width = d.style.height = r + 'px'; d.style.opacity = (.25 + (i * 13 % 10) / 18).toFixed(2); $('#snow').appendChild(d); FL.push({ el: d, x: (i * 157) % 1080, y: (i * 389) % 1920, v: 60 + (i * 31) % 90, w: (i * 17) % 60 - 30, r }); }
+for (let i = 0; i < 60; i++) { const d = document.createElement('div'); d.className = 'flake'; const r = 3 + (i * 7) % 9; d.style.width = d.style.height = r + 'px'; d.style.opacity = (.2 + (i * 13 % 10) / 20).toFixed(2); $('#snow').appendChild(d); FL.push({ el: d, x: (i * 157) % 1080, y: (i * 389) % 1920, v: 60 + (i * 31) % 90, w: (i * 17) % 60 - 30 }); }
 function snow(t) {
-  const on = t >= DROP && t < T.END + .3; set($('#snow'), 'display', on ? 'block' : 'none'); if (!on) return;
-  const a = Math.min(1, prog(t, DROP, 1.5)) * (t > T.FREE ? .5 : 1);
-  set($('#snow'), 'opacity', a.toFixed(2));
+  const on = t < T.END + .3; set($('#snow'), 'display', on ? 'block' : 'none'); if (!on) return;
   for (const f of FL) { const y = (f.y + t * f.v) % 2000 - 40, x = f.x + Math.sin(t * .8 + f.y) * f.w; set(f.el, 'transform', `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`); }
 }
 
 /* ───── text helpers ───── */
 function show(el, on) { set(el, 'display', on ? 'block' : 'none'); }
 function inUp(el, t, t0, d = .35, dist = 70) { const k = prog(t, t0, d), e = easeOut(k); set(el, 'opacity', (t < t0 ? 0 : Math.min(1, k * 1.8)).toFixed(3)); set(el, 'transform', `translate3d(0,${((1 - e) * dist).toFixed(1)}px,0)`); }
-function inLeft(el, t, t0, d = .32, dist = 120) { const k = prog(t, t0, d), e = easeOut(k); set(el, 'opacity', (t < t0 ? 0 : Math.min(1, k * 1.8)).toFixed(3)); set(el, 'transform', `translate3d(${(-(1 - e) * dist).toFixed(1)}px,0,0)`); }
 function inPop(el, t, t0, d = .32, centre = false) { const k = prog(t, t0, d); set(el, 'opacity', (t < t0 ? 0 : Math.min(1, k * 2)).toFixed(3)); set(el, 'transform', `${centre ? 'translateX(-50%) ' : ''}scale(${(t < t0 ? .5 : lerp(.5, 1, back(k))).toFixed(4)})`); }
-function outWhip(el, t, t1, d = .14) { if (t < t1 - d) return; const k = easeIn(prog(t, t1 - d, d)); set(el, 'transform', `translate3d(${(-k * 500).toFixed(1)}px,0,0)`); set(el, 'opacity', (1 - k).toFixed(3)); }
 function layerFade(el, t, t0, t1, din = .15, dout = .12) { const a = Math.min(easeOut(prog(t, t0, din)), 1 - easeIn(prog(t, t1 - dout, dout))); set(el, 'opacity', a.toFixed(3)); }
 
-const SECT = [['Lhook', 0, DROP], ['Lmont', DROP, T.HEU], ['Luni', T.HEU, T.PROG], ['Lprog', T.PROG, T.SEL], ['Lsel', T.SEL, T.ST1], ['Lcard', T.ST1, T.FREE], ['Lfree', T.FREE, T.BON], ['Lbon', T.BON, T.END]];
+const SECT = [['Lhook', 0, DROP], ['Lmont', DROP, T.HEU], ['Luni', T.HEU, T.PROG], ['Lprog', T.PROG, T.SEL], ['Lsel', T.SEL, T.ST1], ['Lcard', T.ST1, T.BON], ['Lbon', T.BON, T.END]];
 const STUDENTS = [
   ['Gulasal Bobomurodova', 'Iqtisodiyot', T.ST1],
   ['Bekzat Askarov', 'Filologiya va tillarni o‘qitish (xitoy tili)', T.ST2],
@@ -264,82 +256,75 @@ const STUDENTS = [
 
 function texts(t) {
   for (const [id, a, b] of SECT) show($('#' + id), t >= a && t < b + .02);
-  // hook
+  // hook: the news itself
   if (t < DROP + .02) {
-    inUp($('#h1'), t, .15, .35, 40);
-    [...$('#h2').children].forEach((el, i) => { const ts = .5 + i * .09, k = prog(t, ts, .3); set(el, 'opacity', t < ts ? '0' : Math.min(1, k * 3).toFixed(3)); set(el, 'transform', `translate3d(0,${((1 - back(k)) * -120).toFixed(1)}px,0) scale(${lerp(1.3, 1, easeOut(k)).toFixed(3)})`); });
-    inPop($('#h3'), t, 1.25, .3, true);
-    const out = prog(t, DROP - .12, .12); set($('#Lhook'), 'opacity', (1 - out).toFixed(3)); set($('#Lhook'), 'transform', `scale(${lerp(1, 1.25, easeIn(out)).toFixed(3)})`);
+    inPop($('#h0'), t, .1, .35, true);
+    inUp($('#h1'), t, .35, .45, 80);
+    inPop($('#h2'), t, 1.2, .3, true);
+    layerFade($('#Lhook'), t, 0, DROP, .01, .14);
   }
-  // montage
+  // Harbin
   if (t >= DROP && t < T.HEU + .02) {
-    const m3at = DROP + 8 * BEAT;
-    show($('#m1'), t < m3at); show($('#m2'), t < m3at); show($('#m3'), t >= m3at);
-    inLeft($('#m1'), t, DROP + .05, .3, 160); outWhip($('#m1'), t, m3at);
-    inPop($('#m2'), t, DROP + .55, .3); outWhip($('#m2'), t, m3at);
-    inUp($('#m3'), t, m3at + .05, .35, 60); layerFade($('#Lmont'), t, DROP, T.HEU, .01, .12);
+    const m3at = DROP + 7 * BEAT;
+    inUp($('#m0'), t, DROP + .05, .3, 30); inUp($('#m1'), t, DROP + .12, .4, 60);
+    show($('#m2'), t < m3at + .1); show($('#m3'), t >= m3at);
+    inPop($('#m2'), t, DROP + .6, .3, true); if (t > m3at - .15) set($('#m2'), 'opacity', (1 - easeIn(prog(t, m3at - .15, .15))).toFixed(3));
+    inUp($('#m3'), t, m3at, .35, 50);
+    layerFade($('#Lmont'), t, DROP, T.HEU, .01, .14);
   }
   // university
   if (t >= T.HEU && t < T.PROG + .02) {
-    inPop($('#sealA'), t, T.HEU + .05, .35); set($('#sealA'), 'transformOrigin', '50% 50%');
-    set($('#pairLink'), 'transform', `scaleX(${easeOut(prog(t, T.HEU + .3, .3)).toFixed(3)})`);
-    inPop($('#sealH'), t, T.HEU + .45, .35); set($('#sealH'), 'transformOrigin', '50% 50%');
-    inPop($('#u0'), t, T.HEU + .1, .3);
-    set($('#uline'), 'transform', `scaleX(${easeOut(prog(t, T.HEU + .3, .4)).toFixed(3)})`);
-    inUp($('#u1'), t, T.HEU + .35, .4, 60);
-    inPop($('#u2'), t, T.HEU + 1.0, .3);
+    inPop($('#sealA'), t, T.HEU + .05, .35); set($('#pairLink'), 'transform', `scaleX(${easeOut(prog(t, T.HEU + .3, .3)).toFixed(3)})`); inPop($('#sealH'), t, T.HEU + .45, .35);
+    inUp($('#u1'), t, T.HEU + .3, .4, 60);
+    inPop($('#u2'), t, T.HEU + .95, .3, true);
     layerFade($('#Luni'), t, T.HEU, T.PROG);
   }
   // programme
   if (t >= T.PROG && t < T.SEL + .02) {
-    inPop($('#p0'), t, T.PROG + .08, .3);
+    inPop($('#p0'), t, T.PROG + .08, .3, true);
     inUp($('#p1'), t, T.PROG + .3, .4, 60);
-    inLeft($('#pf0'), t, T.PROG + 1.0, .35, 140); inLeft($('#pf1'), t, T.PROG + 1.6, .35, 140);
+    inPop($('#pf0'), t, T.PROG + 1.0, .35); inPop($('#pf1'), t, T.PROG + 1.7, .35);
     layerFade($('#Lprog'), t, T.PROG, T.SEL);
   }
   // selection
   if (t >= T.SEL && t < T.ST1 + .02) {
-    inUp($('#s0'), t, T.SEL + .05, .3, 30);
-    const k = prog(t, T.SEL + .35, .4); set($('#s1'), 'opacity', t < T.SEL + .35 ? '0' : '1'); set($('#s1'), 'transform', `scale(${lerp(2.2, 1, easeOut(k)).toFixed(3)})`);
-    inUp($('#s2'), t, T.SEL + .7, .35, 50); inPop($('#s3'), t, T.SEL + 1.15, .3, true);
+    inUp($('#s0'), t, T.SEL + .05, .35, 30);
+    const k = prog(t, T.SEL + .55, .4); set($('#s1'), 'opacity', t < T.SEL + .55 ? '0' : '1'); set($('#s1'), 'transform', `scale(${lerp(2.2, 1, easeOut(k)).toFixed(3)})`);
+    inUp($('#s2'), t, T.SEL + .9, .35, 50);
     layerFade($('#Lsel'), t, T.SEL, T.ST1);
   }
   // student cards
-  if (t >= T.ST1 && t < T.FREE + .02) {
+  if (t >= T.ST1 && t < T.BON + .02) {
+    inPop($('#cTop'), t, T.ST1 + .05, .3, true);
     let i = 0; STUDENTS.forEach((s, k) => { if (t >= s[2]) i = k; });
-    const [name, field, t0] = STUDENTS[i], t1 = i + 1 < STUDENTS.length ? STUDENTS[i + 1][2] : T.FREE;
+    const [name, field, t0] = STUDENTS[i], t1 = i + 1 < STUDENTS.length ? STUDENTS[i + 1][2] : T.BON;
     $('#cName').textContent = name; $('#cField').textContent = field; $('#cNum').textContent = String(i + 1);
-    const kb = prog(t, t0 + .05, .35); set($('#cBox'), 'transform', `scaleY(${easeOut(kb).toFixed(3)})`); set($('#cBox'), 'opacity', t < t0 + .05 ? '0' : '1');
-    inPop($('#cNum'), t, t0 + .25, .3);
-    inUp($('#cName'), t, t0 + .35, .3, 40); inUp($('#cField'), t, t0 + .5, .3, 30); inUp($('#cTag'), t, t0 + .7, .3, 30);
+    [...$('#cDots').children].forEach((d, k) => d.className = k === i ? 'on' : '');
+    const kin = prog(t, t0 + .05, .35), out = prog(t, t1 - .16, .16);
+    set($('#cBox'), 'opacity', t < t0 + .05 ? '0' : (1 - out).toFixed(3));
+    set($('#cBox'), 'transform', `translate3d(${(-(1 - easeOut(kin)) * 300 - easeIn(out) * 400).toFixed(1)}px,0,0) scale(${lerp(.94, 1, easeOut(kin)).toFixed(3)})`);
+    const kn = prog(t, t0 + .3, .3); set($('#cNum'), 'opacity', (t < t0 + .3 ? 0 : 1 - out).toFixed(3)); set($('#cNum'), 'transform', `translate3d(${(-easeIn(out) * 400).toFixed(1)}px,0,0) scale(${lerp(.4, 1, back(kn)).toFixed(3)}) rotate(${((1 - easeOut(kn)) * -60).toFixed(1)}deg)`);
     set($('#cBar'), 'width', (easeInOut(prog(t, t0 + .4, t1 - t0 - .6)) * 100).toFixed(1) + '%');
-    const out = prog(t, t1 - .14, .14); set($('#card'), 'opacity', (1 - out).toFixed(3)); set($('#card'), 'transform', `translate3d(${(-easeIn(out) * 600).toFixed(1)}px,0,0)`);
-  }
-  // covered by the host
-  if (t >= T.FREE && t < T.BON + .02) {
-    inUp($('#f0'), t, T.FREE + .1, .4, 60);
-    inLeft($('#ff0'), t, T.FREE + .9, .3, 140); inLeft($('#ff1'), t, T.FREE + 1.3, .3, 140);
-    inUp($('#f2'), t, T.FREE + 1.9, .35, 40);
-    layerFade($('#Lfree'), t, T.FREE, T.BON);
+    layerFade($('#Lcard'), t, T.ST1, T.BON, .01, .14);
   }
   // bon voyage
   if (t >= T.BON && t < T.END + .02) {
     inUp($('#b0'), t, T.BON + .1, .35, 40);
     inUp($('#b1'), t, T.BON + .35, .4, 70);
-    inPop($('#b2'), t, T.BON + 1.1, .3, true);
+    inPop($('#b2'), t, T.BON + 1.0, .3, true);
     layerFade($('#Lbon'), t, T.BON, T.END, .12, .1);
   }
   // end card
   const END = T.END, on = t >= END; show($('#end'), on); show($('#tab'), !on);
   if (on) {
     const k = easeOut(prog(t, END, .4)); set($('#end'), 'transform', `translate3d(0,${((1 - k) * 1920).toFixed(1)}px,0)`);
-    inPop($('#eA'), t, END + .3, .45); set($('#eA'), 'transformOrigin', '50% 50%'); inPop($('#eX'), t, END + .5, .3); set($('#eX'), 'transformOrigin', '50% 50%'); inPop($('#eH'), t, END + .6, .45); set($('#eH'), 'transformOrigin', '50% 50%');
+    inPop($('#eA'), t, END + .3, .45); inPop($('#eX'), t, END + .5, .3); inPop($('#eH'), t, END + .6, .45);
     inUp($('#endT1'), t, END + .55, .35, 50); inUp($('#endT2'), t, END + .7, .35, 40);
     inPop($('#endChip'), t, END + 1.0, .3, true);
     inUp($('#endPh'), t, END + 1.3, .35, 40); inUp($('#endUni'), t, END + 1.45, .35, 30);
     const fo = prog(t, DUR - .5, .5); set($('#end'), 'filter', fo > 0 ? `brightness(${(1 - fo).toFixed(3)})` : 'none');
   }
-  let f = 0; for (const [t0, a] of [[DROP, .9], [T.HEU, .4], [T.SEL, .35], [T.BON, .4]]) if (t >= t0 && t < t0 + .25) f = Math.max(f, a * (1 - easeOut(prog(t, t0, .25))));
+  let f = 0; for (const [t0, a] of [[DROP, .8], [T.HEU, .35], [T.SEL, .3], [T.BON, .35]]) if (t >= t0 && t < t0 + .25) f = Math.max(f, a * (1 - easeOut(prog(t, t0, .25))));
   set($('#flash'), 'opacity', f.toFixed(3));
 }
 
