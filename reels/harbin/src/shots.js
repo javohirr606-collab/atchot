@@ -9,7 +9,7 @@
     SHOTS: [
       { t0: 0,      t1: DROP,   clip: 'castles_a',    vs: 0.5, cx: .5,  z0: 1.0, z1: 1.08, dark: .25 },  // hook: ice castles at night, aerial
       { t0: DROP,   t1: B(2),   clip: 'sophia_a',     vs: 0.5, cx: .5,  z0: 1.1, z1: 1.0 },              // St Sophia in snowfall
-      { t0: B(2),   t1: B(4),   clip: 'iceworld_day', vs: 2.0, cx: .5, hf: .92, cy: 0, z0: 1.1, z1: 1.0 }, // ice world by day
+      { t0: B(2),   t1: B(4),   clip: 'iceworld_day', vs: 4.5, cx: .5, hf: .92, cy: 0, z0: 1.1, z1: 1.0 }, // ice world by day
       { t0: B(4),   t1: B(6),   clip: 'castles_b',    vs: 0.5, cx: .5,  z0: 1.1, z1: 1.0 },              // castles, closer
       { t0: B(6),   t1: B(8),   clip: 'pony',         vs: 2.5, cx: 1,   z0: 1.1, z1: 1.0 },              // snow pony
       { t0: B(8),   t1: B(10),  clip: 'slides_night', vs: 0.7, cx: 1,   z0: 1.1, z1: 1.0 },              // blue ice slides
