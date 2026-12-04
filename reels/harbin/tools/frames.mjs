@@ -18,7 +18,8 @@ SHOTS.forEach((s, i) => {
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   const still = /\.(jpe?g|png|webp)$/i.test(s.clip);
   const src = join(root, 'src', 'assets', still ? 'img' : 'clips', still ? s.clip : s.clip + '.mp4');
-  const crop = `crop='min(iw,ih*9/16)':'min(ih,iw*16/9)':'(iw-ow)*${s.cx ?? .5}':'(ih-oh)*${s.cy ?? .5}'`;
+  const hf = s.hf ?? 1;   // fraction of the source height to keep (drops small captions at the bottom when cy = 0)
+  const crop = `crop='min(iw,ih*${hf}*9/16)':'min(ih*${hf},iw*16/9)':'(iw-ow)*${s.cx ?? .5}':'(ih-oh)*${s.cy ?? .5}'`;
   const vf = `${crop},scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:3:3:0,setsar=1`;
   const args = still
     ? ['-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-frames:v', '1', '-vf', vf, '-q:v', '2', join(dir, '0001.jpg')]
