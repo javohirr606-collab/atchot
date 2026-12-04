@@ -23,7 +23,7 @@
       { t0: T.SEL,  t1: T.ST1,  clip: 'square',   vs: 0.5,  hf: .62, cy: .32, z0: 1.0, z1: 1.1, dark: .6 },    // selection
       { t0: T.ST1,  t1: T.ST2,  clip: 'snowman',  vs: 5.0,  hf: .62, cy: .32, cx: .6, z0: 1.0, z1: 1.06, dark: .5 },   // students
       { t0: T.ST2,  t1: T.ST3,  clip: 'slide',    vs: 7.0,  hf: .62, cy: .32, cx: .55, z0: 1.0, z1: 1.06, dark: .5 },
-      { t0: T.ST3,  t1: T.FREE, clip: 'skier',    vs: 0.5,  hf: .62, cy: .32, z0: 1.0, z1: 1.06, dark: .5 },
+      { t0: T.ST3,  t1: T.FREE, clip: 'skier',    vs: 0.5,  hf: .62, cy: .18, z0: 1.0, z1: 1.06, dark: .5 },
       { t0: T.FREE, t1: T.BON,  clip: 'heu_winter.jpg', cx: .4, z0: 1.05, z1: 1.12, dark: .55 },            // covered by the host
       { t0: T.BON,  t1: T.END,  clip: 'plane',    vs: 7.5,  cx: .6, z0: 1.0,  z1: 1.1,  dark: .3 },          // bon voyage
     ],
