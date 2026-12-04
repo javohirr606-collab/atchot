@@ -250,10 +250,10 @@ function texts(t) {
   }
   // Harbin
   if (t >= DROP && t < T.HEU + .02) {
-    const m3at = DROP + 7 * BEAT;
+    const m3at = DROP + 5.15;   // 'Dunyoga mashhur…'
     inUp($('#m0'), t, DROP + .05, .3, 30); inUp($('#m1'), t, DROP + .12, .4, 60);
     show($('#m2'), t < m3at + .1); show($('#m3'), t >= m3at);
-    inPop($('#m2'), t, DROP + .6, .3, true); if (t > m3at - .15) set($('#m2'), 'opacity', (1 - easeIn(prog(t, m3at - .15, .15))).toFixed(3));
+    inPop($('#m2'), t, DROP + 1.5, .3, true); if (t > m3at - .15) set($('#m2'), 'opacity', (1 - easeIn(prog(t, m3at - .15, .15))).toFixed(3));
     inUp($('#m3'), t, m3at, .35, 50);
     layerFade($('#Lmont'), t, DROP, T.HEU, .01, .14);
   }
@@ -268,14 +268,14 @@ function texts(t) {
   if (t >= T.PROG && t < T.SEL + .02) {
     inPop($('#p0'), t, T.PROG + .08, .3, true);
     inUp($('#p1'), t, T.PROG + .3, .4, 60);
-    inPop($('#pf0'), t, T.PROG + 1.0, .35); inPop($('#pf1'), t, T.PROG + 1.7, .35);
+    inPop($('#pf0'), t, T.PROG + .6, .35); inPop($('#pf1'), t, T.PROG + 4.7, .35);   // 'dekabr–yanvar' / 'O‘qish va yotoqxona'
     layerFade($('#Lprog'), t, T.PROG, T.SEL);
   }
   // selection
   if (t >= T.SEL && t < T.ST1 + .02) {
     inUp($('#s0'), t, T.SEL + .05, .35, 30);
-    const k = prog(t, T.SEL + .55, .4); set($('#s1'), 'opacity', t < T.SEL + .55 ? '0' : '1'); set($('#s1'), 'transform', `scale(${lerp(2.2, 1, easeOut(k)).toFixed(3)})`);
-    inUp($('#s2'), t, T.SEL + .9, .35, 50);
+    const k = prog(t, T.SEL + 3.6, .4); set($('#s1'), 'opacity', t < T.SEL + 3.6 ? '0' : '1');   // 'Tanlovdan uch talabamiz' set($('#s1'), 'transform', `scale(${lerp(2.2, 1, easeOut(k)).toFixed(3)})`);
+    inUp($('#s2'), t, T.SEL + 3.95, .35, 50);
     layerFade($('#Lsel'), t, T.SEL, T.ST1);
   }
   // student cards
@@ -295,8 +295,8 @@ function texts(t) {
   // bon voyage
   if (t >= T.BON && t < T.END + .02) {
     inUp($('#b0'), t, T.BON + .1, .35, 40);
-    inUp($('#b1'), t, T.BON + .35, .4, 70);
-    inPop($('#b2'), t, T.BON + 1.0, .3, true);
+    inUp($('#b1'), t, T.BON + 1.8, .4, 70);   // 'oq yo‘l'
+    inPop($('#b2'), t, T.BON + 2.6, .3, true);
     layerFade($('#Lbon'), t, T.BON, T.END, .12, .1);
   }
   // end card

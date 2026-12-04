@@ -1,6 +1,7 @@
 # Harbin: 3 talabamiz qishki dasturga tanlovdan o‘tdi (reels)
 
-`AIFU_Harbin_3_talaba_reels.mp4` — 1080×1920, 0:36, 30 kadr/s, −14 LUFS. `cover.jpg` — muqova. Diktor yo‘q: musiqa, effektlar va matn.
+`AIFU_Harbin_3_talaba_reels.mp4` — 1080×1920, 0:50, 30 kadr/s, −14 LUFS. `cover.jpg` — muqova. Diktor: Adizbek (ElevenLabs), matni `ssenariy.md`;
+bo‘limlar diktor jumlalariga moslangan (`src/shots.js` → `T`), musiqa nutq ostida −12…−15 dB.
 Kadrlar to‘liq ekran (9:16): manba kliplarining to‘liq balandligi, subtitrsiz lahzalardan (`tools/capdet.py` bilan aniqlangan).
 
 Tuzilishi: «3 talabamiz Xitoyga ketmoqda · Harbin» (xabar birinchi soniyada) → Harbin: muz shahri, −30 °C, muz va qor haykallari festivali →

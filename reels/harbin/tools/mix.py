@@ -10,7 +10,7 @@ OUT = os.path.join(ROOT, 'build')
 os.makedirs(OUT, exist_ok=True)
 E = json.loads(subprocess.run(['node', '-e', "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.EDIT))",
                                os.path.join(ROOT, 'src', 'shots.js')], check=True, capture_output=True, text=True).stdout)
-T = E['T']; DROP = E['DROP']; BEAT = E['BEAT']; DUR = E['DUR']; END = T['END']
+T = E['T']; DROP = E['DROP']; BEAT = E['BEAT']; DUR = E['DUR']; END = T['END']; VO_AT = E['VO_AT']
 SR = 48000; N = int(DUR * SR); t_axis = np.arange(N) / SR
 rng = np.random.default_rng(5)
 
@@ -40,17 +40,45 @@ def envelope(points):
     return db(np.interp(t_axis, [p[0] for p in pts], [p[1] for p in pts]))[:, None]
 
 
+
+# ── narration (ElevenLabs, −20 LUFS): clean, present, placed at VO_AT ──
+vo_chain = ('highpass=f=85,equalizer=f=220:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.0:g=3,'
+            'equalizer=f=9000:t=h:w=0.7:g=2,acompressor=threshold=-24dB:ratio=3:attack=6:release=90:makeup=4,'
+            'loudnorm=I=-15:TP=-2:LRA=7')
+vo = load(os.path.join(A, 'vo.mp3'), vo_chain)
+voice = np.zeros((N, 2)); place(voice, vo, VO_AT)
+# speech spans in file time (silencedetect −38 dB), shifted by VO_AT
+SPEECH = [(0.05, 2.16), (2.35, 3.53), (3.94, 7.20), (7.53, 11.55), (11.86, 16.10), (16.37, 20.90), (21.11, 24.84), (25.07, 28.42),
+          (28.62, 30.89), (31.11, 33.56), (33.75, 37.24), (37.44, 39.89), (40.15, 43.55), (43.80, 45.98), (46.20, 48.69)]
+SPEECH = [(a + VO_AT, b + VO_AT) for a, b in SPEECH]
+
+
+def duck(pts, t_from, t_to, under, gap):
+    """Breakpoints between t_from and t_to: `under` dB inside speech, `gap` dB elsewhere."""
+    out = [(t_from, gap)]
+    for s0, s1 in SPEECH:
+        if s1 < t_from or s0 > t_to:
+            continue
+        out += [(max(t_from, s0 - .12), gap), (max(t_from, s0), under), (min(t_to, s1), under), (min(t_to, s1 + .25), gap)]
+    out.append((t_to, gap))
+    return pts + out
+
 # ── bed 1: percussion; its first big hit (3.76 s in the file) lands on DROP ──
 EG = T['ST1']                       # Evergreen band entry (16.10 s in the file) lands on the first student card
 perc = load(os.path.join(A, 'music_percussion.mp3'))
 bus_p = np.zeros((N, 2)); place(bus_p, perc, DROP - 3.76)
-bus_p *= envelope([(0, -9), (DROP - .05, -9), (DROP, -4), (T['SEL'] - .3, -4), (T['SEL'], -8), (EG - .2, -8), (EG, -40), (EG + .5, -70), (DUR, -70)])
+pts = duck([], 0.0, EG - .2, -15, -7)
+pts = [(t, g - 4 if t < DROP else g) for t, g in pts if t < EG - .2] + [(EG - .2, -15), (EG, -40), (EG + .5, -70), (DUR, -70)]
+bus_p *= envelope(pts)
 bus_p[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))[:, None]
 
 # ── bed 2: Evergreen ──
 eg = load(os.path.join(A, 'music_evergreen.mp3'))
 bus_e = np.zeros((N, 2)); place(bus_e, eg, EG - 16.10)
-bus_e *= envelope([(0, -80), (EG - 1.6, -80), (EG - 1.2, -8), (EG - .02, -4), (EG, 0), (END + 1.2, 0), (END + 2.2, -4), (DUR - 1.6, -4), (DUR - .05, -45), (DUR, -60)])
+pts = [(0, -80), (EG - 1.6, -80), (EG - 1.2, -12)]
+pts = duck(pts, EG - 1.1, DUR - 1.6, -12, -3)
+pts += [(DUR - .05, -45), (DUR, -60)]
+bus_e *= envelope(pts)
 
 # ── SFX ──
 sfx = np.zeros((N, 2))
@@ -128,25 +156,25 @@ place(sfx, sparkle(-22, 1.5), 0.0)                               # hook over the
 place(sfx, pop(-16, 760), .15); place(sfx, whoosh(.4, 300, 2800, -17), .3); place(sfx, pop(-16, 1200), 1.25)
 place(sfx, riser(1.5, -18), DROP - 1.5)
 place(sfx, boom(-6), DROP); place(sfx, sparkle(-20, 1.2), DROP + .05)
-for k in range(2, 14, 2):                                        # montage cuts on beats
+for k in range(2, 20, 2):                                        # montage cuts on beats
     W(DROP + k * BEAT, -21, .32)
-place(sfx, pop(-16, 760), DROP + .6)                             # −30° chip
-W(DROP + 7 * BEAT, -17)
+place(sfx, pop(-16, 760), DROP + 1.5)                            # −30° chip
+W(DROP + 5.15, -17)
 for key, lvl in (('HEU', -8), ('PROG', -11), ('SEL', -9), ('BON', -8)):
     W(T[key], -14, .45); place(sfx, boom(lvl, 100, 42, .9), T[key] + .03)
 place(sfx, pop(-16, 760), T['HEU'] + .15); place(sfx, pop(-15, 660), T['HEU'] + .5); place(sfx, pop(-18, 990), T['HEU'] + 1.05)
 place(sfx, pop(-16, 760), T['PROG'] + .13)
-for d_ in (1.0, 1.6):
+for d_ in (.6, 4.7):
     W(T['PROG'] + d_, -22, .3)
-place(sfx, boom(-9, 140, 50, .7), T['SEL'] + .58); place(sfx, sparkle(-22, .8), T['SEL'] + .6)   # "3"
-place(sfx, pop(-16, 990), T['SEL'] + .95)
+place(sfx, boom(-9, 140, 50, .7), T['SEL'] + 3.63); place(sfx, sparkle(-22, .8), T['SEL'] + 3.65)   # "3"
+place(sfx, pop(-16, 990), T['SEL'] + 4.0)
 place(sfx, riser(1.6, -19), EG - 1.6)
 for key in ('ST1', 'ST2', 'ST3'):                                # student cards
     t0 = T[key]; W(t0, -15, .4); place(sfx, boom(-12, 120, 48, .6), t0 + .06); place(sfx, pop(-17, 880), t0 + .3)
-place(sfx, pop(-17, 990), T['BON'] + 1.05)
+place(sfx, pop(-17, 990), T['BON'] + 2.65)
 W(END, -14, .5); place(sfx, boom(-10, 100, 42, 1.0), END + .25); place(sfx, chime(-19), END + .45); place(sfx, pop(-15, 660), END + .65); place(sfx, pop(-16, 760), END + 1.02)
 
-mix = bus_p + bus_e + sfx
+mix = voice + bus_p + bus_e + sfx
 raw = os.path.join(OUT, 'mix_raw.f32'); mix.astype(np.float32).tofile(raw)
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw,
                 '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:linear=false,alimiter=limit=0.84,volume=-2.5dB',
