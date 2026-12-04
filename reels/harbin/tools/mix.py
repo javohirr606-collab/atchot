@@ -153,6 +153,6 @@ W(END, -14, .5); place(sfx, boom(-10, 100, 42, 1.0), END + .25); place(sfx, chim
 mix = bus_p + bus_e + sfx
 raw = os.path.join(OUT, 'mix_raw.f32'); mix.astype(np.float32).tofile(raw)
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw,
-                '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:linear=false,alimiter=limit=0.84,volume=-1.5dB',
+                '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:linear=false,alimiter=limit=0.84,volume=-2.5dB',
                 '-ar', str(SR), '-c:a', 'pcm_s16le', os.path.join(OUT, 'mix.wav')], check=True)
 os.remove(raw); print('wrote build/mix.wav')
