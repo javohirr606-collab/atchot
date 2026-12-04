@@ -136,7 +136,7 @@ place(sfx, pop(-16, 760), DROP + .6)                             # −30° chip
 W(DROP + 8 * BEAT, -17)
 for key, lvl in (('HEU', -8), ('PROG', -11), ('SEL', -9), ('FREE', -10), ('BON', -8)):
     W(T[key], -14, .45); place(sfx, boom(lvl, 100, 42, .9), T[key] + .03)
-place(sfx, pop(-16, 760), T['HEU'] + .15); place(sfx, pop(-18, 990), T['HEU'] + 1.05)
+place(sfx, pop(-16, 760), T['HEU'] + .15); place(sfx, pop(-15, 660), T['HEU'] + .5); place(sfx, pop(-18, 990), T['HEU'] + 1.05)
 place(sfx, pop(-16, 760), T['PROG'] + .13)
 for d_ in (1.0, 1.6):
     W(T['PROG'] + d_, -22, .3)
@@ -148,7 +148,7 @@ for key in ('ST1', 'ST2', 'ST3'):                                # student cards
 for d_ in (.9, 1.3):
     place(sfx, pop(-15, 700), T['FREE'] + d_ + .05); W(T['FREE'] + d_, -22, .3)
 place(sfx, pop(-17, 990), T['BON'] + 1.15)
-W(END, -14, .5); place(sfx, boom(-10, 100, 42, 1.0), END + .25); place(sfx, chime(-19), END + .45); place(sfx, pop(-16, 760), END + 1.02)
+W(END, -14, .5); place(sfx, boom(-10, 100, 42, 1.0), END + .25); place(sfx, chime(-19), END + .45); place(sfx, pop(-15, 660), END + .65); place(sfx, pop(-16, 760), END + 1.02)
 
 mix = bus_p + bus_e + sfx
 raw = os.path.join(OUT, 'mix_raw.f32'); mix.astype(np.float32).tofile(raw)

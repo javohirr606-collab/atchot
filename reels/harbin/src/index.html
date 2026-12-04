@@ -52,9 +52,18 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 #m3 b { color:var(--ice); }
 
 /* university */
-#u0 { position:absolute; left:64px; top:1040px; }
+#u0 { position:absolute; left:64px; top:1030px; }
 #u1 { position:absolute; left:64px; top:1150px; font-size:112px; line-height:.98; }
 #u2 { position:absolute; left:64px; top:1500px; }
+#pair { position:absolute; left:64px; top:430px; display:flex; align-items:center; gap:26px; }
+#pair .seal { width:200px; height:200px; border-radius:50%; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
+#pair .seal img { width:150px; }
+#pair .seal.heu img { width:200px; }
+#pair .link { width:90px; height:10px; background:var(--red); transform-origin:0 50%; }
+#endPair { position:absolute; left:50%; top:470px; width:720px; margin-left:-360px; display:flex; align-items:center; justify-content:center; gap:40px; }
+#endPair .seal { width:290px; height:290px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; overflow:hidden; transform-origin:50% 50%; }
+#endPair .seal img { width:205px; } #endPair .seal.heu img { width:290px; }
+#endPair .x { font-size:90px; font-weight:700; color:var(--red); transform-origin:50% 50%; }
 #uline { position:absolute; left:64px; top:1130px; width:140px; height:10px; background:var(--red); transform-origin:0 50%; }
 
 /* programme */
@@ -98,9 +107,9 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 /* end card */
 #end { position:absolute; inset:0; background:var(--navy); display:none; overflow:hidden; }
 #endGrid { position:absolute; inset:-40px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px); }
-#endLogo { position:absolute; left:50%; top:520px; width:330px; height:330px; margin-left:-165px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); }
+#endLogo { display:none; position:absolute; left:50%; top:520px; width:330px; height:330px; margin-left:-165px; border-radius:50%; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.35); }
 #endLogo img { position:absolute; left:50%; top:50%; width:230px; transform:translate(-50%,-50%); }
-#endT1 { position:absolute; left:0; right:0; top:920px; text-align:center; font-size:92px; font-weight:700; letter-spacing:-.03em; }
+#endT1 { position:absolute; left:0; right:0; top:880px; text-align:center; font-size:92px; font-weight:700; letter-spacing:-.03em; }
 #endT2 { position:absolute; left:0; right:0; top:1040px; text-align:center; font-size:42px; font-weight:500; color:rgba(255,255,255,.8); }
 #endChip { position:absolute; left:50%; top:1150px; transform-origin:50% 50%; }
 #endPh { position:absolute; left:0; right:0; top:1300px; text-align:center; font-size:64px; font-weight:700; letter-spacing:.02em; }
@@ -128,6 +137,7 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
   </div>
 
   <div class="layer" id="Luni">
+    <div id="pair"><div class="seal" id="sealA"><img src="assets/logo.png" alt=""></div><div class="link" id="pairLink"></div><div class="seal heu" id="sealH"><img src="assets/img/heu_logo.png" alt=""></div></div>
     <div id="u0"><div class="chip white">Hamkor universitet</div></div>
     <div id="uline"></div>
     <div id="u1" class="cap">Harbin<br>Engineering<br>University</div>
@@ -174,7 +184,7 @@ html,body { margin:0; height:100%; background:#000; overflow:hidden; }
 
   <div id="end">
     <div id="endGrid"></div>
-    <div id="endLogo"><img src="assets/logo.png" alt=""></div>
+    <div id="endPair"><div class="seal" id="eA"><img src="assets/logo.png" alt=""></div><div class="x" id="eX">+</div><div class="seal heu" id="eH"><img src="assets/img/heu_logo.png" alt=""></div></div>
     <div id="endT1">AIFU → Harbin</div>
     <div id="endT2">Hamkor universitetlar bilan dunyo bo‘ylab</div>
     <div id="endChip"><div class="chip">aifu.uz</div></div>
@@ -271,6 +281,9 @@ function texts(t) {
   }
   // university
   if (t >= T.HEU && t < T.PROG + .02) {
+    inPop($('#sealA'), t, T.HEU + .05, .35); set($('#sealA'), 'transformOrigin', '50% 50%');
+    set($('#pairLink'), 'transform', `scaleX(${easeOut(prog(t, T.HEU + .3, .3)).toFixed(3)})`);
+    inPop($('#sealH'), t, T.HEU + .45, .35); set($('#sealH'), 'transformOrigin', '50% 50%');
     inPop($('#u0'), t, T.HEU + .1, .3);
     set($('#uline'), 'transform', `scaleX(${easeOut(prog(t, T.HEU + .3, .4)).toFixed(3)})`);
     inUp($('#u1'), t, T.HEU + .35, .4, 60);
@@ -320,7 +333,7 @@ function texts(t) {
   const END = T.END, on = t >= END; show($('#end'), on); show($('#tab'), !on);
   if (on) {
     const k = easeOut(prog(t, END, .4)); set($('#end'), 'transform', `translate3d(0,${((1 - k) * 1920).toFixed(1)}px,0)`);
-    inPop($('#endLogo'), t, END + .3, .45); set($('#endLogo'), 'transformOrigin', '50% 50%');
+    inPop($('#eA'), t, END + .3, .45); set($('#eA'), 'transformOrigin', '50% 50%'); inPop($('#eX'), t, END + .5, .3); set($('#eX'), 'transformOrigin', '50% 50%'); inPop($('#eH'), t, END + .6, .45); set($('#eH'), 'transformOrigin', '50% 50%');
     inUp($('#endT1'), t, END + .55, .35, 50); inUp($('#endT2'), t, END + .7, .35, 40);
     inPop($('#endChip'), t, END + 1.0, .3, true);
     inUp($('#endPh'), t, END + 1.3, .35, 40); inUp($('#endUni'), t, END + 1.45, .35, 30);
