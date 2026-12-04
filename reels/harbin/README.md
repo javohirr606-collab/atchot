@@ -1,11 +1,12 @@
 # Harbin: 3 talabamiz qishki dasturga tanlovdan o‘tdi (reels)
 
-`AIFU_Harbin_3_talaba_reels.mp4` — 1080×1920, 0:44, 30 kadr/s, −14 LUFS. `cover.jpg` — muqova. Diktor yo‘q: musiqa, effektlar va matn.
+`AIFU_Harbin_3_talaba_reels.mp4` — 1080×1920, 0:37, 30 kadr/s, −14 LUFS. `cover.jpg` — muqova. Diktor yo‘q: musiqa, effektlar va matn.
+Kadrlar 16:9: ekran o‘rtasida tiniq, orqa fonda xiralashtirilgan nusxasi (yangilik kliplaridagi subtitrlar kadrdan tashqarida qoladi, kattalashtirish yo‘q).
 
-Tuzilishi: «Keyingi bekat: Harbin» (samolyot) → Harbin qishi montaji (muz slaydlari, muz haykallar, ulkan qorbobo, chang‘i) →
-Harbin Engineering University (hamkor universitet) → qishki dastur: dekabr 2026 — yanvar 2027, 1 oy → «3 talabamiz tanlovdan o‘tdi» →
-uch karta: Gulasal Bobomurodova (Iqtisodiyot), Bekzat Askarov (Filologiya va tillarni o‘qitish, xitoy tili), David Tsoy (Turizm va mehmondo‘stlik) →
-ta’lim va yotoqxona hamkor universitet hisobidan → «Oq yo‘l, Harbin!» → AIFU, 78 555 21 21.
+Tuzilishi: «3 talabamiz Xitoyga ketmoqda · Harbin» (xabar birinchi soniyada) → Harbin: muz shahri, −30 °C, muz va qor haykallari festivali →
+Harbin Engineering University (AIFU hamkor universiteti, ikkala logotip) → qishki ta’lim dasturi: bir oy, dekabr 2026 — yanvar 2027, o‘qish va yotoqxona bepul →
+«Dunyoning turli mamlakatlaridan arizalar… tanlovdan o‘tganlar: 3 AIFU talabasi» → uch karta: Gulasal Bobomurodova (Iqtisodiyot),
+Bekzat Askarov (Filologiya va tillarni o‘qitish, xitoy tili), David Tsoy (Turizm va mehmondo‘stlik) → «Oq yo‘l!» → AIFU + HEU, 78 555 21 21.
 
 ## Manbalar (barchasi internetdan)
 - Harbin kadrlari — Wikimedia Commons, China News Service videolari, CC BY 3.0/4.0:
