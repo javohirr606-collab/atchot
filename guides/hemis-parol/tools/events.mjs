@@ -12,5 +12,5 @@ await p.waitForFunction(() => window.R);
 const ev = await p.evaluate(() => window.R.events());
 mkdirSync(join(root, 'build'), { recursive: true });
 writeFileSync(join(root, 'build', 'events.json'), JSON.stringify(ev));
-console.log(ev.length, 'events');
+console.log(ev.events.length, 'events, DUR', ev.DUR, 'DROP', ev.DROP);
 await b.close();

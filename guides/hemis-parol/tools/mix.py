@@ -1,4 +1,4 @@
-"""Soundtrack: percussion bed + synthesized UI sound effects. No narration.
+"""Soundtrack: narration (ElevenLabs) + percussion bed ducked under it + synthesized UI sound effects.
 Usage: node tools/events.mjs && python3 tools/mix.py   (needs ffmpeg and numpy; writes build/mix.wav)
 Event times come from the page (window.R.events() → build/events.json).
 """
@@ -9,9 +9,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 A = os.path.join(ROOT, 'src', 'assets', 'audio')
 OUT = os.path.join(ROOT, 'build')
 SR = 48000
-EV = json.load(open(os.path.join(OUT, 'events.json')))
-DUR = 39.6
-DROP = 3.2
+META = json.load(open(os.path.join(OUT, 'events.json')))
+EV = META['events']; DUR = META['DUR']; DROP = META['DROP']; VO_AT = META['VO_AT']
 N = int(DUR * SR); t_axis = np.arange(N) / SR
 rng = np.random.default_rng(3)
 
@@ -39,12 +38,27 @@ def envelope(points):
     return db(np.interp(t_axis, [p[0] for p in pts], [p[1] for p in pts]))[:, None]
 
 
-# ── music: the percussion's first big hit (3.76 s in the file) lands on DROP ──
-OUT_T = max(e['t'] for e in EV if e['type'] == 'swish')   # outro swish
+# ── narration ──
+vo_chain = ('highpass=f=85,equalizer=f=220:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.0:g=3,'
+            'equalizer=f=9000:t=h:w=0.7:g=2,acompressor=threshold=-24dB:ratio=3:attack=6:release=90:makeup=4,'
+            'loudnorm=I=-15:TP=-2:LRA=7')
+voice = np.zeros((N, 2)); place(voice, load(os.path.join(A, 'vo.mp3'), vo_chain), VO_AT)
+# speech spans in the file (silencedetect −38 dB), shifted by VO_AT
+SPEECH = [(0.0, 1.20), (1.50, 4.62), (5.0, 5.61), (5.79, 9.12), (9.60, 15.85), (16.42, 20.80), (21.0, 22.43), (22.95, 26.30),
+          (26.65, 33.86), (34.07, 36.10), (36.57, 41.71), (42.17, 51.05), (51.27, 52.61)]
+SPEECH = [(a + VO_AT, b + VO_AT) for a, b in SPEECH]
+
+# ── music: the percussion's first big hit (3.76 s in the file) lands on DROP; ducked under the voice ──
 music = load(os.path.join(A, 'music_percussion.mp3'))
 bus = np.zeros((N, 2)); place(bus, music, DROP - 3.76)
-bus *= envelope([(0, -13), (DROP - .05, -11), (DROP, -6), (DROP + 1.0, -9), (OUT_T - .2, -9), (OUT_T + .3, -5),
-                 (DUR - 1.6, -5), (DUR - .05, -45), (DUR, -60)])
+UNDER, GAP = -18, -10
+pts = [(0, UNDER - 2)]
+for a, b in SPEECH:
+    pts += [(a - .12, GAP), (a, UNDER), (b, UNDER), (b + .3, GAP)]
+pts = [(t, g - 2 if t < DROP else g) for t, g in pts]
+pts += [(DROP, -9), (DROP + .6, UNDER), (SPEECH[-1][1] + .4, -6), (DUR - 1.4, -6), (DUR - .05, -45), (DUR, -60)]
+pts = sorted(pts, key=lambda p: p[0])
+bus *= envelope(pts)
 bus[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))[:, None]
 
 
@@ -148,7 +162,7 @@ sfx = np.zeros((N, 2))
 for e in EV:
     place(sfx, GEN[e['type']](), e['t'] + OFFS.get(e['type'], 0))
 
-mix = bus + sfx
+mix = voice + bus + sfx
 raw = os.path.join(OUT, 'mix_raw.f32'); mix.astype(np.float32).tofile(raw)
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw,
                 '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:linear=false,alimiter=limit=0.84,volume=-1.5dB', '-ar', str(SR), '-c:a', 'pcm_s16le',
